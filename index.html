@@ -19,6 +19,7 @@
   --teal-lt:  #E4F0EF;
   --gold:     #D4A853;
   --gold-lt:  #FBF3E2;
+  --gold-dk:  #A07828;
 }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -263,7 +264,7 @@ nav {
 }
 
 .card-tag.clay { background: #FAEAE4; color: var(--clay); }
-.card-tag.gold { background: var(--gold-lt); color: #a07828; }
+.card-tag.gold { background: var(--gold-lt); color: var(--gold-dk); }
 
 /* ── SECTION BASE ── */
 .section {
@@ -589,6 +590,102 @@ nav {
   .project-card h3 { font-size: 22px; }
 }
 
+/* ── AWARDS ── */
+#awards { background: var(--warm-off); }
+
+#awards .section-label { color: var(--gold-dk); }
+#awards .section-label::before { background: var(--gold-dk); }
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.award-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(44,52,64,.07);
+  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.05);
+  padding: 28px 30px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: box-shadow .3s, transform .3s, border-color .3s;
+}
+
+.award-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,168,83,.5);
+  box-shadow: 0 4px 8px rgba(0,0,0,.05), 0 20px 48px rgba(0,0,0,.09);
+}
+
+.award-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--gold-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.award-body { flex: 1; }
+
+.award-year {
+  display: inline-block;
+  background: var(--gold-lt);
+  color: var(--gold-dk);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.award-body h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  letter-spacing: -.3px;
+  line-height: 1.25;
+  color: var(--slate);
+  margin-bottom: 4px;
+}
+
+.award-issuer {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate-60);
+  margin-bottom: 10px;
+}
+
+.award-desc {
+  font-size: 14px;
+  color: var(--slate-60);
+  line-height: 1.7;
+}
+
+.award-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--gold-dk);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap .2s;
+}
+
+.award-link::after { content: '→'; }
+.award-link:hover { gap: 11px; }
+
+@media (max-width: 860px) {
+  .awards-grid { grid-template-columns: 1fr; }
+  .award-card { padding: 24px 22px; }
+}
+
 /* ── SKILLS ── */
 #skills { background: var(--slate); }
 
@@ -766,12 +863,17 @@ footer span { color: var(--clay-lt); }
   .skills-grid { grid-template-columns: 1fr 1fr; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { opacity: 1; transform: none; transition: none; }
+}
+
 .project-media {
   display: flex;
   justify-content: center; /* centers horizontally */
   align-items: center;     /* centers vertically */
   position: relative;      /* needed if you have badges absolutely positioned */
-  min-height: 300px;       /* ensures there’s enough height for vertical centering */
+  min-height: 300px;       /* ensures there's enough height for vertical centering */
 }
 
 .project-media iframe {
@@ -791,6 +893,7 @@ footer span { color: var(--clay-lt); }
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -919,7 +1022,7 @@ footer span { color: var(--clay-lt); }
     <div class="projects-list">
 
       <!-- PROJECT 1 Autonomous Robot -->
-      <div class="project-card fade-up d1">
+       <div class="project-card fade-up d1" id="rover">
         <div class="project-inner">
           <div class="project-media">
             <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8" 
@@ -1214,6 +1317,75 @@ footer span { color: var(--clay-lt); }
       </div>
       
 
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section">
+    <div class="fade-up">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-title">Awards &amp; Honors</h2>
+      <p class="section-body">Competitions, scholarships, and recognition</p>
+    </div>
+
+    <div class="awards-grid">
+
+      <!-- AWARD 01 -->
+      <div class="award-card fade-up d1">
+        <div class="award-icon">🏆</div>
+        <div class="award-body">
+          <span class="award-year">2026</span>
+          <h3>Best CS Department Senior Design Project</h3>
+          <div class="award-issuer">BCOE · Project Design</div>
+          <p class="award-desc">
+            Awarded for the outstanding quality and innovation of the senior design project in the Computer Science department.
+          </p>
+          <a class="award-link" href="#rover">See the Project</a>
+        </div>
+      </div>
+
+      <!-- AWARD 02 -->
+      <div class="award-card fade-up d2">
+        <div class="award-icon">🥇</div>
+        <div class="award-body">
+          <span class="award-year">2026</span>
+          <h3>First Place - Best Oral Presentation BCOE</h3>
+          <div class="award-issuer">UCR-UGRS · Public Speaking</div>
+          <p class="award-desc">
+            An award recognizing excellence in research content, presentation, and public speaking at the 20th Annual Undergraduate Research Symposium. Presentation Affliated with UCR Robotics Lab.
+          </p>
+          
+        </div>
+      </div>
+
+      <!-- AWARD 03 -->
+      <div class="award-card fade-up d3">
+        <div class="award-icon">⭐</div>
+        <div class="award-body">
+          <span class="award-year">2025-2026</span>
+          <h3>STEM Scholar XL Scholarship</h3>
+          <div class="award-issuer">UCR · NSF </div>
+          <p class="award-desc">
+            Scholarship awarded to students demonstrating exceptional academic achievement and potential in computing fields, supporting their educational pursuits and research endeavors.
+          </p>
+        </div>
+      </div>
+
+      <!-- AWARD 04 -->
+      <div class="award-card fade-up d4">
+        <div class="award-icon">🎓</div>
+        <div class="award-body">
+          <span class="award-year">2025-2026</span>
+          <h3>Regents Scholarship</h3>
+          <div class="award-issuer">UCR · Academic Excellence</div>
+          <p class="award-desc">
+            Recognition for maintaining a high GPA and demonstrating academic excellence prior to transferring to UCR.
+          </p>
+        </div>
+      </div>
 
     </div>
   </div>
