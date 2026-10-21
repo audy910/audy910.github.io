@@ -883,6 +883,71 @@ footer span { color: var(--clay-lt); }
   border: 0;
 }
 
+/* ── Easter eggs ─────────────────────────────────────── */
+.egg-toast {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: var(--slate); color: var(--ivory);
+  padding: 12px 20px; border-radius: 999px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 300;
+  max-width: calc(100% - 32px); text-align: center;
+}
+.egg-toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* on phones the toast is nearly full width, so keep it clear of the rover */
+@media (max-width: 600px) {
+  .egg-toast { bottom: auto; top: 90px; transform: translate(-50%, -20px); }
+}
+
+/* LED party mode: hue-cycles the page like the WS2812B rainbow wave */
+@keyframes egg-hue { to { filter: hue-rotate(360deg); } }
+body.egg-party section,
+body.egg-party footer { animation: egg-hue 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  body.egg-party section,
+  body.egg-party footer { animation: none; filter: hue-rotate(140deg); }
+}
+
+/* Rover that drives across the screen and dodges a cone */
+.egg-rover, .egg-cone {
+  position: fixed; bottom: 18px; font-size: 34px;
+  z-index: 250; pointer-events: none;
+}
+.egg-cone { left: 20%; }
+.egg-rover { left: -60px; animation: egg-drive 5s linear forwards; }
+@keyframes egg-drive {
+  0%   { left: -60px;            bottom: 18px; }
+  18%  { left: calc(20% - 70px); bottom: 18px; }
+  28%  { left: calc(20% - 10px); bottom: 70px; }
+  38%  { left: calc(20% + 50px); bottom: 18px; }
+  100% { left: calc(100% + 60px); bottom: 18px; }
+}
+
+/* Snake on a 40x4 character-LCD look-alike */
+.egg-lcd-wrap {
+  position: fixed; inset: 0;
+  background: rgba(44,52,64,.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 400; padding: 16px;
+  touch-action: none;  /* swipes steer the snake instead of scrolling */
+}
+.egg-lcd {
+  background: #2b2f2a; padding: 18px; border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+  max-width: 100%;
+}
+.egg-lcd canvas {
+  display: block; width: 100%; max-width: 640px;
+  image-rendering: pixelated; border-radius: 4px;
+}
+.egg-lcd p {
+  color: #c9d7a7; font: 12px/1.5 ui-monospace, monospace;
+  margin-top: 10px; text-align: center;
+}
+
 </style>
 </head>
 <body>
@@ -1025,8 +1090,8 @@ footer span { color: var(--clay-lt); }
        <div class="project-card fade-up d1" id="rover">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8" 
-                frameborder="0" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8&mute=1&autoplay=1" 
+                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
                 style="width:80%;height:50%;">
             </iframe>
             <div class="media-badge">Robotics</div>
@@ -1068,8 +1133,8 @@ footer span { color: var(--clay-lt); }
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/OG5Polv9-JQ?si=9JPAloTdD4DtNgoo"
-                frameborder="0" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/OG5Polv9-JQ?si=9JPAloTdD4DtNgoo&mute=1&autoplay=1"
+                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Embedded</div>
@@ -1102,18 +1167,55 @@ footer span { color: var(--clay-lt); }
         </div>
       </div>
 
-      <!-- PROJECT 3 - Embedded Systems - Space Invaders-->
+      <!-- PROJECT 3 - Embedded Systems - 40x4 LCD Arcade -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/Kq1CUCsPSZQ?si=E93LbTr7CWspqVl5" 
-                frameborder="0" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/CR98vusPZRI?mute=1&autoplay=1"
+                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Embedded</div>
           </div>
           <div class="project-content">
             <div class="project-number">Project 03</div>
+            <h3>40x4 LCD Arcade on Arduino Uno</h3>
+            <p class="project-description">
+              A five-game handheld arcade (Temple Run, Snake, Flappy Bird, Tetris, and Frogger) squeezed onto a 40x4 character LCD and an Arduino Uno. Written in register-level AVR C++, with custom CGRAM characters splitting each cell into half rows for higher-resolution gameplay.
+            </p>
+            <ul class="project-details">
+              <li>Custom HD44780 driver for a dual-controller 40x4 LCD over a 4-bit parallel bus</li>
+              <li>Per-frame CGRAM sprite redraws for pixel-precise Flappy Bird physics</li>
+              <li>Analog joystick and speed potentiometer read through the ADC, with debounced button input</li>
+              <li>High scores for every game persisted in EEPROM</li>
+            </ul>
+            <div class="project-tags">
+              <span class="project-tag">Arduino Uno</span>
+              <span class="project-tag">AVR</span>
+              <span class="project-tag">C++</span>
+              <span class="project-tag">HD44780 LCD</span>
+              <span class="project-tag">ADC</span>
+              <span class="project-tag">EEPROM</span>
+            </div>
+            <div class="project-actions">
+              <a class="project-link" href="https://github.com/audy910/4x40-LED-Matrix-Arcade">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 4 - Embedded Systems - Space Invaders-->
+      <div class="project-card fade-up d1">
+        <div class="project-inner">
+          <div class="project-media">
+            <iframe src="https://www.youtube.com/embed/Kq1CUCsPSZQ?si=E93LbTr7CWspqVl5&mute=1&autoplay=1" 
+                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+                style="width:70%;height:40%;">
+            </iframe>
+            <div class="media-badge">Embedded</div>
+          </div>
+          <div class="project-content">
+            <div class="project-number">Project 04</div>
             <h3>Space Invaders on AVR</h3>
             <p class="project-description">
               A fully self-contained handheld game built from the ground up on an AVR microcontroller — no OS, no abstraction layer. Every pixel, sound, and input handled in bare-metal C.
@@ -1138,7 +1240,44 @@ footer span { color: var(--clay-lt); }
         </div>
       </div>
 
-      <!-- PROJECT 4 - Robotics Camp-->
+      <!-- PROJECT 5 - PCB Design - Addressable LED Controller -->
+      <!-- TODO: add GitHub link -->
+      <div class="project-card fade-up d1">
+        <div class="project-inner">
+          <div class="project-media">
+            <iframe src="https://www.youtube.com/embed/26-XWKn0Fzk?mute=1"
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
+                style="width:70%;height:40%;">
+            </iframe>
+            <div class="media-badge">PCB Design</div>
+          </div>
+          <div class="project-content">
+            <div class="project-number">Project 05</div>
+            <h3>Custom PCB Addressable LED Controller</h3>
+            <p class="project-description">
+              A custom ATmega-based PCB designed in KiCad to drive WS2812B addressable LED strips. A potentiometer sets brightness, and three buttons switch between tunable white, solid color, and six animated party effects.
+            </p>
+            <ul class="project-details">
+              <li>Schematic and PCB layout designed in KiCad around an ATmega microcontroller</li>
+              <li>WS2812B LED control with FastLED: rainbow wave, color chase, twinkle, fire, bouncing ball, and meteor rain</li>
+              <li>Tunable warm-to-cool white mode and hue-cycling color mode</li>
+              <li>Fixed phantom button presses from LED EMI with debounce timing, a confirm re-read, and release-edge detection</li>
+              <li>Smoothed analog potentiometer input for flicker-free brightness control</li>
+            </ul>
+            <div class="project-tags">
+              <span class="project-tag">KiCad</span>
+              <span class="project-tag">PCB Design</span>
+              <span class="project-tag">ATmega</span>
+              <span class="project-tag">C++</span>
+              <span class="project-tag">FastLED</span>
+              <span class="project-tag">WS2812B</span>
+              <span class="project-tag">ADC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 6 - Robotics Camp-->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
@@ -1146,7 +1285,7 @@ footer span { color: var(--clay-lt); }
             <div class="media-badge">Robotics</div>
             </div>
           <div class="project-content">
-            <div class="project-number">Project 04</div>
+            <div class="project-number">Project 06</div>
             <h3>Robotics Camp</h3>
             <p class="project-description">
               A robotic RC car with a Convolutional Neural Network (CNN) for real-time object detection. Designed and taught to UCR students in a month-long robotics camp. This project combines embedded systems, computer vision, and machine learning to create an interactive learning experience. 
@@ -1174,18 +1313,18 @@ footer span { color: var(--clay-lt); }
           </div>
         </div>
       </div>
-      <!-- PROJECT 5 - Secret Journal -->
+      <!-- PROJECT 7 - Secret Journal -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/RTDe4vAZLlU?si=d7s0ioS9OP9v5WGS" 
-                frameborder="0" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/RTDe4vAZLlU?si=d7s0ioS9OP9v5WGS&mute=1&autoplay=1" 
+                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Hackathon</div>
           </div>
           <div class="project-content">
-            <div class="project-number">Project 05</div>
+            <div class="project-number">Project 07</div>
             <h3>Secret Journal</h3>
             <p class="project-description">
               A Citrus Hacks 2026 project - a play on the early 2000s voice authenticating diary. The Secret Journal is a secure physical journal that uses voice and face recognition to authenticate users and protect their private thoughts.
@@ -1215,7 +1354,7 @@ footer span { color: var(--clay-lt); }
       </div>
 
 
-      <!-- PROJECT 6 - COMPUTER VISION Motion and Object detection -->
+      <!-- PROJECT 8 - COMPUTER VISION Motion and Object detection -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
@@ -1223,7 +1362,7 @@ footer span { color: var(--clay-lt); }
             <div class="media-badge">Computer Vision</div>
             </div>
           <div class="project-content">
-            <div class="project-number">Project 06</div>
+            <div class="project-number">Project 08</div>
             <h3>Computer Vision Motion Detection</h3>
             <p class="project-description">
               A real-time detection and classification system for urban micro-mobility. Built to identify and track pedestrians, cyclists, and scooters from live video streams using lightweight ML models.
@@ -1249,7 +1388,7 @@ footer span { color: var(--clay-lt); }
       </div>
 
       
-      <!-- PROJECT 7 - Chronotype task scheduler -->
+      <!-- PROJECT 9 - Chronotype task scheduler -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
@@ -1257,7 +1396,7 @@ footer span { color: var(--clay-lt); }
             <div class="media-badge">Software Engineering</div>
             </div>
           <div class="project-content">
-            <div class="project-number">Project 07</div>
+            <div class="project-number">Project 09</div>
             <h3>Chronotype Task Scheduler</h3>
             <p class="project-description">
               A personalized task scheduling system that adapts to individual chronotypes and productivity patterns.
@@ -1283,7 +1422,7 @@ footer span { color: var(--clay-lt); }
           </div>
         </div>
       </div>
-      <!-- PROJECT 08 - Swipe in System -->
+      <!-- PROJECT 10 - Swipe in System -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
@@ -1291,7 +1430,7 @@ footer span { color: var(--clay-lt); }
             <div class="media-badge">Software Engineering</div>
             </div>
           <div class="project-content">
-            <div class="project-number">Project 08</div>
+            <div class="project-number">Project 10</div>
             <h3>Swipe in System</h3>
             <p class="project-description">
               A swipe in system used by the UCR Robotics lab for checking in out lab equipment. The system uses a magnetic card reader to read student IDs and logs check-in/check-out times for each piece of equipment. It also has an admin dashboard for managing inventory and generating usage reports. Connects to google sheets for data storage and real-time updates.
@@ -1478,6 +1617,208 @@ document.querySelectorAll('.hero .fade-up').forEach(el => {
   el.style.transition = 'none';
   el.classList.add('visible');
 });
+
+// ── Easter eggs ─────────────────────────────────────────
+console.log(
+  '%c👋 Hey, you found the source!%c\n\n' +
+  'A few things to try on this page:\n' +
+  '  • ← → ↑ ↓ on your arrow keys (or swipe that way on a phone)\n' +
+  '  • type "snake" (or tap my photo 3 times)\n' +
+  '  • click my name 5 times\n\n' +
+  'Want to chat about robots? AudreyDReinhard@gmail.com',
+  'font-size:16px;font-weight:600;color:#C4714A;',
+  'font-size:12px;color:inherit;'
+);
+
+let toastTimer;
+function eggToast(msg) {
+  let t = document.querySelector('.egg-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.className = 'egg-toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ← → ↑ ↓ → LED party mode
+const konami = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
+let konamiPos = 0;
+let typed = '';
+
+function konamiInput(key) {
+  konamiPos = key === konami[konamiPos] ? konamiPos + 1 : (key === konami[0] ? 1 : 0);
+  if (konamiPos === konami.length) {
+    konamiPos = 0;
+    const on = document.body.classList.toggle('egg-party');
+    eggToast(on ? '🌈 LED party mode: ON (do it again to turn it off)' : '💡 Back to warm white');
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('.egg-lcd-wrap')) return;  // snake is handling keys
+  if (e.target.closest('input, textarea, [contenteditable]')) return;
+
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  konamiInput(key);
+
+  if (e.key.length === 1) {
+    typed = (typed + key).slice(-5);
+    if (typed === 'snake') { typed = ''; startSnake(); }
+  }
+});
+
+// Phones: swipe left, right, up, down → LED party mode
+let swipeStart;
+document.addEventListener('touchstart', (e) => {
+  swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+}, {passive: true});
+document.addEventListener('touchend', (e) => {
+  if (!swipeStart || document.querySelector('.egg-lcd-wrap')) return;
+  const dx = e.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = e.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 50) return;  // a tap, not a swipe
+  konamiInput(Math.abs(dx) > Math.abs(dy)
+    ? (dx < 0 ? 'ArrowLeft' : 'ArrowRight')
+    : (dy < 0 ? 'ArrowUp' : 'ArrowDown'));
+}, {passive: true});
+
+// Tap my photo 3 times → snake (no keyboard on a phone to type it)
+let photoTaps = 0, photoTimer;
+document.querySelector('.hero-card img').addEventListener('click', () => {
+  photoTaps++;
+  clearTimeout(photoTimer);
+  photoTimer = setTimeout(() => photoTaps = 0, 1000);
+  if (photoTaps === 3) { photoTaps = 0; startSnake(); }
+});
+
+// Click my name 5 times → the rover drives by and avoids a cone
+let nameClicks = 0, nameTimer;
+document.querySelector('.hero h1').addEventListener('click', () => {
+  nameClicks++;
+  clearTimeout(nameTimer);
+  nameTimer = setTimeout(() => nameClicks = 0, 1500);
+  if (nameClicks < 5 || document.querySelector('.egg-rover')) return;
+  nameClicks = 0;
+
+  const cone = document.createElement('div');
+  cone.className = 'egg-cone';
+  cone.textContent = '🚧';
+  const rover = document.createElement('div');
+  rover.className = 'egg-rover';
+  rover.textContent = '🤖';
+  document.body.append(cone, rover);
+  eggToast('Obstacle detected, rerouting…');
+  rover.addEventListener('animationend', () => { rover.remove(); cone.remove(); });
+});
+
+// Snake on a 40x4 character LCD (8 half rows, like the arcade build)
+function startSnake() {
+  const COLS = 40, ROWS = 8, CELL = 16;
+  const wrap = document.createElement('div');
+  wrap.className = 'egg-lcd-wrap';
+  wrap.innerHTML =
+    '<div class="egg-lcd"><canvas></canvas>' +
+    '<p>Arrow keys / WASD or swipe · Esc or tap outside to quit</p></div>';
+  document.body.appendChild(wrap);
+
+  const canvas = wrap.querySelector('canvas');
+  const label = wrap.querySelector('p');
+  canvas.width = COLS * CELL;
+  canvas.height = ROWS * CELL;
+  const ctx = canvas.getContext('2d');
+
+  let snake, dir, nextDir, food, score, best = 0, timer, over;
+
+  function reset() {
+    snake = [{x: 8, y: 4}, {x: 7, y: 4}, {x: 6, y: 4}, {x: 5, y: 4}];
+    dir = nextDir = {x: 1, y: 0};
+    score = 0; over = false;
+    placeFood();
+    clearInterval(timer);
+    timer = setInterval(step, 130);
+    draw();
+  }
+
+  function placeFood() {
+    do {
+      food = {x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS)};
+    } while (snake.some(s => s.x === food.x && s.y === food.y));
+  }
+
+  function step() {
+    dir = nextDir;
+    const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS ||
+        snake.some(s => s.x === head.x && s.y === head.y)) {
+      over = true;
+      best = Math.max(best, score);
+      clearInterval(timer);
+      label.textContent = `Game over · score ${score} · best ${best} · Space or tap to retry · Esc or tap outside to quit`;
+      draw();
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) { score += 10; placeFood(); }
+    else snake.pop();
+    label.textContent = `Score ${score} · Esc to quit`;
+    draw();
+  }
+
+  function draw() {
+    ctx.fillStyle = over ? '#8fa05a' : '#9bb26b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // faint grid of unlit pixels, like an LCD
+    ctx.fillStyle = 'rgba(40,55,20,.08)';
+    for (let x = 0; x < COLS; x++)
+      for (let y = 0; y < ROWS; y++)
+        ctx.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2);
+    ctx.fillStyle = '#26331a';
+    snake.forEach(s => ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2));
+    ctx.fillStyle = '#C4714A';
+    ctx.fillRect(food.x * CELL + 4, food.y * CELL + 4, CELL - 8, CELL - 8);
+  }
+
+  function turn(x, y) {
+    if (x === -dir.x && y === -dir.y) return;  // no reversing into yourself
+    nextDir = {x, y};
+  }
+
+  function quit() {
+    clearInterval(timer);
+    document.removeEventListener('keydown', onKey);
+    wrap.remove();
+  }
+
+  function onKey(e) {
+    const k = e.key.toLowerCase();
+    if (k === 'escape') return quit();
+    if (over && (k === ' ' || k === 'enter')) { e.preventDefault(); return reset(); }
+    const dirs = {
+      arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
+      arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0],
+    };
+    if (dirs[k]) { e.preventDefault(); turn(...dirs[k]); }
+  }
+  document.addEventListener('keydown', onKey);
+
+  let touchStart;
+  wrap.addEventListener('touchstart', e => { touchStart = e.touches[0]; }, {passive: true});
+  wrap.addEventListener('touchend', e => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) { if (over) reset(); return; }
+    Math.abs(dx) > Math.abs(dy) ? turn(Math.sign(dx), 0) : turn(0, Math.sign(dy));
+  });
+  wrap.addEventListener('click', e => { if (e.target === wrap) quit(); });
+
+  reset();
+}
 </script>
 
 </body>
