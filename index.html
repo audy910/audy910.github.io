@@ -853,7 +853,8 @@ footer span { color: var(--clay-lt); }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 140px; }
   .hero::before { width: 400px; height: 400px; right: -80px; top: 60px; }
-  .hero-visual { display: none; }
+  .hero-visual { margin-top: 8px; }
+  .hero-card { padding: 24px; }
   .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1673,13 +1674,15 @@ document.addEventListener('keydown', (e) => {
 
 // Phones: swipe left, right, up, down → LED party mode
 let swipeStart;
+// Copy the coordinates: Safari reuses Touch objects, so a saved one keeps moving
 document.addEventListener('touchstart', (e) => {
-  swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+  const t = e.touches[0];
+  swipeStart = e.touches.length === 1 ? {x: t.clientX, y: t.clientY} : null;
 }, {passive: true});
 document.addEventListener('touchend', (e) => {
   if (!swipeStart || document.querySelector('.egg-lcd-wrap')) return;
-  const dx = e.changedTouches[0].clientX - swipeStart.clientX;
-  const dy = e.changedTouches[0].clientY - swipeStart.clientY;
+  const dx = e.changedTouches[0].clientX - swipeStart.x;
+  const dy = e.changedTouches[0].clientY - swipeStart.y;
   swipeStart = null;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 50) return;  // a tap, not a swipe
   konamiInput(Math.abs(dx) > Math.abs(dy)
@@ -1807,11 +1810,13 @@ function startSnake() {
   document.addEventListener('keydown', onKey);
 
   let touchStart;
-  wrap.addEventListener('touchstart', e => { touchStart = e.touches[0]; }, {passive: true});
+  wrap.addEventListener('touchstart', e => {
+    touchStart = {x: e.touches[0].clientX, y: e.touches[0].clientY};
+  }, {passive: true});
   wrap.addEventListener('touchend', e => {
     if (!touchStart) return;
-    const dx = e.changedTouches[0].clientX - touchStart.clientX;
-    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    const dx = e.changedTouches[0].clientX - touchStart.x;
+    const dy = e.changedTouches[0].clientY - touchStart.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) { if (over) reset(); return; }
     Math.abs(dx) > Math.abs(dy) ? turn(Math.sign(dx), 0) : turn(0, Math.sign(dy));
   });
