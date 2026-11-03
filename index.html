@@ -990,7 +990,7 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
   <div style="display:flex;gap:12px;align-items:flex-start;">
     <span style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--slate-60);min-width:72px;padding-top:2px;">Currently Building</span>
     <span style="font-size:13px;font-weight:500;color:var(--slate);line-height:1.5;">
-      An autonomous seeing-eye robot, currently improving sidewalk centering 
+      The Autonomous Seeing-Eye Robot, currently improving sidewalk centering 
       <span class="card-tag clay" style="font-size:11px;padding:2px 8px;">ROS2</span>
     </span>
   </div>
@@ -1064,6 +1064,7 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
         <div class="edu-item">
           <div class="edu-degree">B.S. Computer Engineering</div>
           <div class="edu-school">University of California, Riverside</div>
+          <span class="edu-year">August 2026</span>
         </div>
         <div class="edu-item">
           <div class="edu-degree">Focus Areas</div>
@@ -1087,21 +1088,21 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
 
     <div class="projects-list">
 
-      <!-- PROJECT 1 Autonomous Robot -->
+      <!-- PROJECT 1 - Autonomous Seeing-Eye Robot -->
        <div class="project-card fade-up d1" id="rover">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8&mute=1&autoplay=1" 
-                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8&mute=1" 
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
                 style="width:80%;height:50%;">
             </iframe>
             <div class="media-badge">Robotics</div>
           </div>
           <div class="project-content">
             <div class="project-number">Project 01</div>
-            <h3>Autonomous Object-Avoiding Robot</h3>
+            <h3>Autonomous Seeing-Eye Robot</h3>
             <p class="project-description">
-              An autonomous robot designed for real-world sidewalk navigation. The system fuses multiple sensor modalities to perceive, plan, and react in real time without human intervention. I am currently improving upon this project. 
+              An autonomous robot designed for real-world sidewalk navigation. The system fuses multiple sensor modalities to perceive, plan, and react in real time without human intervention. I'm currently improving this project. 
             </p>
             <ul class="project-details">
               <li>Computer vision pipeline using OpenCV for real-time lane centering and dynamic obstacle detection</li>
@@ -1134,23 +1135,24 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/OG5Polv9-JQ?si=9JPAloTdD4DtNgoo&mute=1&autoplay=1"
-                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/OG5Polv9-JQ?si=9JPAloTdD4DtNgoo&mute=1"
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Embedded</div>
           </div>
           <div class="project-content">
             <div class="project-number">Project 02</div>
-            <h3>Oura Ring Tamagotchi - Raspberry Pi Pico & FPGA powered</h3>
+            <h3>Oura Ring Tamagotchi: Raspberry Pi Pico &amp; FPGA Powered</h3>
             <p class="project-description">
-              An Oura Ring powered tamagotchi style game built on a Raspberry Pi Pico and an FPGA. The Raspberry Pi Pico connects to the Oura Ring API to read the user's sleep, activity data, and readiness data, which is then used to influence the game state. Additionally, Oura Ring data is used to display graphs with daily and weekly health insights. 
+              An Oura Ring-powered, Tamagotchi-style game built on a Raspberry Pi Pico and an FPGA. The Pico reads the user's sleep, activity, and readiness data from the Oura Ring API, which drives the game state and powers graphs of daily and weekly health insights. On the FPGA side, I wrote the display pipeline in SystemVerilog: an LCD timing generator, an SPI peripheral, and a framebuffer that the Pico draws into.
             </p>
             <ul class="project-details">
-              <li>480 x 270 TFT LCD Display powered by the FPGA</li>
-              <li>Oura Ring API integration for sleep, activity, and readiness data</li>
-              <li>SPI communication between Pico(Controller) and FPGA(Peripheral)</li>
-              <li>LVGL for graphics and animations</li>
+              <li>LCD timing generator driving a 480 x 272 TFT panel in DE mode from a 25 MHz pixel clock, expanding stored RGB332 pixels to RGB565 on the fly</li>
+              <li>SPI peripheral that uses a data/command line to separate 8-byte rectangle headers from pixel data, so the Pico can redraw only the region that changed</li>
+              <li>Write addressing computed once per rectangle and then incremented per pixel, with no per-pixel multiplier</li>
+              <li>Dual-port block RAM framebuffer, with a toggle synchronizer safely carrying writes from the SPI clock domain into the display clock domain</li>
+              <li>Oura Ring API integration for sleep, activity, and readiness data, with LVGL for graphics and animations on the Pico</li>
             </ul>
             <div class="project-tags">
               <span class="project-tag">Raspberry Pi Pico</span>
@@ -1172,8 +1174,8 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/CR98vusPZRI?mute=1&autoplay=1"
-                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/CR98vusPZRI?mute=1"
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Embedded</div>
@@ -1209,8 +1211,8 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/Kq1CUCsPSZQ?si=E93LbTr7CWspqVl5&mute=1&autoplay=1" 
-                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/Kq1CUCsPSZQ?si=E93LbTr7CWspqVl5&mute=1" 
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Embedded</div>
@@ -1289,14 +1291,14 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
             <div class="project-number">Project 06</div>
             <h3>Robotics Camp</h3>
             <p class="project-description">
-              A robotic RC car with a Convolutional Neural Network (CNN) for real-time object detection. Designed and taught to UCR students in a month-long robotics camp. This project combines embedded systems, computer vision, and machine learning to create an interactive learning experience. 
+              A robotic RC car with a Convolutional Neural Network (CNN) for real-time object detection. I designed it and taught it to UCR students in a month-long robotics camp. This project combines embedded systems, computer vision, and machine learning to create an interactive learning experience. 
             </p>
             <ul class="project-details">
-              <li>CNN for real-time object detection on contrained hardware</li>
-              <li>Raspberry Pi 4 along with AdaFruit Motor Hat for motor control</li>
+              <li>CNN for real-time object detection on constrained hardware</li>
+              <li>Raspberry Pi 4 with an Adafruit Motor HAT for motor control</li>
               <li>Arduino Nano connected via Bluetooth for remote control</li>
-              <li>Led team on designing curriculum and taught to other college students across different disciplines</li>
-              <li>3D Modeled and printed Chassis</li>
+              <li>Led the team that designed the curriculum, and taught it to college students across different disciplines</li>
+              <li>3D-modeled and printed chassis</li>
             </ul>
             <div class="project-tags">
               <span class="project-tag">Python</span>
@@ -1318,8 +1320,8 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/RTDe4vAZLlU?si=d7s0ioS9OP9v5WGS&mute=1&autoplay=1" 
-                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+            <iframe src="https://www.youtube.com/embed/RTDe4vAZLlU?si=d7s0ioS9OP9v5WGS&mute=1" 
+                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
                 style="width:70%;height:40%;">
             </iframe>
             <div class="media-badge">Hackathon</div>
@@ -1328,15 +1330,15 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
             <div class="project-number">Project 07</div>
             <h3>Secret Journal</h3>
             <p class="project-description">
-              A Citrus Hacks 2026 project - a play on the early 2000s voice authenticating diary. The Secret Journal is a secure physical journal that uses voice and face recognition to authenticate users and protect their private thoughts.
+              A Citrus Hacks 2026 project - a play on the voice-activated diaries of the early 2000s. The Secret Journal is a secure physical journal that uses voice and face recognition to authenticate users and protect their private thoughts.
             </p>
               <ul class="project-details">
                 <li>Built backend in Python integrating DeepFace for facial recognition and Resemblyzer for voice recognition.</li>
                 <li>Connected backend to a web interface built with HTML, CSS, and JavaScript.</li>
                 <li>Programmed an Arduino Nano to control a stepper motor lock, red/green LEDs, and a 16x2 LCD screen.</li>
-                <li>Established communication between the Python backend and Arduino over UART</li>
-                <li>Designed the physical enclosure in Fusion 360</li>
-                <li>Integrated Gemma from Gemini for prompt suggestions based on user profile</li>
+                <li>Established communication between the Python backend and the Arduino over UART.</li>
+                <li>Designed the physical enclosure in Fusion 360.</li>
+                <li>Integrated Google's Gemma model for journal prompt suggestions based on the user's profile.</li>
               </ul>
             <div class="project-tags">
               <span class="project-tag">Python</span>
@@ -1423,21 +1425,21 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
           </div>
         </div>
       </div>
-      <!-- PROJECT 10 - Swipe in System -->
+      <!-- PROJECT 10 - Swipe-In System -->
       <div class="project-card fade-up d1">
         <div class="project-inner">
           <div class="project-media">
-            <img src="GET_PIC_SWIPE_IN_SYSTEM.png" alt="Swipe in System, Picture coming soon" style="width:90%; height:60%;">
+            <img src="GET_PIC_SWIPE_IN_SYSTEM.png" alt="Swipe-In System, picture coming soon" style="width:90%; height:60%;">
             <div class="media-badge">Software Engineering</div>
             </div>
           <div class="project-content">
             <div class="project-number">Project 10</div>
-            <h3>Swipe in System</h3>
+            <h3>Swipe-In System</h3>
             <p class="project-description">
-              A swipe in system used by the UCR Robotics lab for checking in out lab equipment. The system uses a magnetic card reader to read student IDs and logs check-in/check-out times for each piece of equipment. It also has an admin dashboard for managing inventory and generating usage reports. Connects to google sheets for data storage and real-time updates.
+              A swipe-in system used by the UCR Robotics Lab for checking lab equipment in and out. The system uses a magnetic card reader to read student IDs and logs check-in/check-out times for each piece of equipment. It also has an admin dashboard for managing inventory and generating usage reports. It connects to Google Sheets for data storage and real-time updates.
             </p>
               <ul class="project-details">
-                <li>Built to be deployed on Raspberry Pi in a stand-alone system.</li>
+                <li>Built to be deployed on a Raspberry Pi as a stand-alone system.</li>
                 <li>System integrates with a magnetic card reader for student ID verification.</li>
                 <li>Uses Google Sheets API for data storage and real-time updates along with SQLite for local data persistence.</li>
                 <li>Sends email notifications for check-in/check-out events and account creation.</li>
@@ -1492,10 +1494,10 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
         <div class="award-icon">🥇</div>
         <div class="award-body">
           <span class="award-year">2026</span>
-          <h3>First Place - Best Oral Presentation BCOE</h3>
+          <h3>First Place, Best Oral Presentation (BCOE)</h3>
           <div class="award-issuer">UCR-UGRS · Public Speaking</div>
           <p class="award-desc">
-            An award recognizing excellence in research content, presentation, and public speaking at the 20th Annual Undergraduate Research Symposium. Presentation Affliated with UCR Robotics Lab.
+            An award recognizing excellence in research content, presentation, and public speaking at the 20th Annual Undergraduate Research Symposium. Presentation affiliated with the UCR Robotics Lab.
           </p>
           
         </div>
@@ -1547,6 +1549,10 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
       <div class="skill-card fade-up d2"><span class="skill-dot"></span><span>SQL</span></div>
       <div class="skill-card fade-up d3"><span class="skill-dot"></span><span>AVR</span></div>
       <div class="skill-card fade-up d3"><span class="skill-dot"></span><span>Embedded Systems</span></div>
+      <div class="skill-card fade-up d1"><span class="skill-dot"></span><span>Verilog</span></div>
+      <div class="skill-card fade-up d2"><span class="skill-dot"></span><span>FPGA</span></div>
+      <div class="skill-card fade-up d3"><span class="skill-dot"></span><span>KiCad</span></div>
+      <div class="skill-card fade-up d1"><span class="skill-dot"></span><span>Qt</span></div>
       <div class="skill-card fade-up d1"><span class="skill-dot"></span><span>OpenCV</span></div>
       <div class="skill-card fade-up d1"><span class="skill-dot"></span><span>ROS2</span></div>
       <div class="skill-card fade-up d2"><span class="skill-dot"></span><span>TensorFlow</span></div>
