@@ -529,6 +529,80 @@ nav {
   flex-shrink: 0;
 }
 
+/* collapsible detail sections */
+.project-dropdowns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.project-dropdown {
+  border: 1px solid var(--slate-12);
+  border-radius: 8px;
+  background: var(--ivory);
+  transition: border-color .2s;
+}
+
+.project-dropdown[open] { border-color: var(--clay-lt); }
+
+.project-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.project-dropdown summary::-webkit-details-marker { display: none; }
+
+.project-dropdown summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--clay);
+  transition: transform .2s;
+}
+
+.project-dropdown[open] summary::after { transform: rotate(45deg); }
+
+.project-dropdown summary:hover { color: var(--clay); }
+
+.dropdown-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropdown-date {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate-60);
+}
+
+.dropdown-badge {
+  background: var(--teal-lt);
+  color: var(--teal);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.project-dropdown .project-details {
+  padding: 0 14px 12px;
+  margin-bottom: 0;
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -990,7 +1064,7 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
   <div style="display:flex;gap:12px;align-items:flex-start;">
     <span style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--slate-60);min-width:72px;padding-top:2px;">Currently Building</span>
     <span style="font-size:13px;font-weight:500;color:var(--slate);line-height:1.5;">
-      The Autonomous Seeing-Eye Robot, currently improving sidewalk centering 
+      The Autonomous Seeing-Eye Robot, currently working on RL alogorithms for navigation and obstacle avoidance
       <span class="card-tag clay" style="font-size:11px;padding:2px 8px;">ROS2</span>
     </span>
   </div>
@@ -1005,7 +1079,7 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
   <div style="display:flex;gap:12px;align-items:flex-start;">
     <span style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--slate-60);min-width:72px;padding-top:2px;">Currently Learning</span>
     <span style="font-size:13px;font-weight:500;color:var(--slate);line-height:1.5;">
-      GIS and path planning algorithms for real-world navigation
+      Reinforcement learning, ROS2 navigation stack, and advanced computer vision techniques
     </span>
   </div>
 
@@ -1087,14 +1161,15 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
     </div>
 
     <div class="projects-list">
-
-      <!-- PROJECT 1 - Autonomous Seeing-Eye Robot -->
-       <div class="project-card fade-up d1" id="rover">
+<!-- PROJECT 1 - Autonomous Seeing-Eye Robot -->
+      <div class="project-card fade-up d1" id="rover">
         <div class="project-inner">
           <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8&mute=1" 
-                frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen
-                style="width:80%;height:50%;">
+            <iframe src="https://www.youtube.com/embed/J7jprQ1VzI8?si=f2on7ME-kBRikuh8"
+                title="Autonomous Seeing-Eye Robot demo"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture" allowfullscreen
+                style="width:100%;aspect-ratio:16/9;border:0;">
             </iframe>
             <div class="media-badge">Robotics</div>
           </div>
@@ -1102,26 +1177,50 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
             <div class="project-number">Project 01</div>
             <h3>Autonomous Seeing-Eye Robot</h3>
             <p class="project-description">
-              An autonomous robot designed for real-world sidewalk navigation. The system fuses multiple sensor modalities to perceive, plan, and react in real time without human intervention. I'm currently improving this project. 
+              An autonomous sidewalk robot built to guide visually impaired students around the UC Riverside campus. It plans a route over campus map data, stays centered on the sidewalk using an on-device segmentation model, and reroutes around obstacles in real time without human intervention. Won Best CS Department Senior Design Project (2026).
             </p>
             <ul class="project-details">
-              <li>Computer vision pipeline using OpenCV for real-time lane centering and dynamic obstacle detection</li>
-              <li>Ultrasonic sensor array for close-range proximity sensing with reactive collision avoidance</li>
-              <li>GPS/IMU fusion for outdoor path planning and continuous localization</li>
-              <li>ROS2 node architecture decoupling perception, decision-making, and actuation across separate devices for fault-isolated safety control</li>
-              <li>Motor control firmware written in bare-metal C on an Arduino Nano, communicating over UART for low-latency actuation</li>
+              <li>ROS 2 nodes on the NavQPlus handle perception and planning, while dedicated microcontrollers handle sensing (ESP32) and actuation (Arduino), so a fault in one layer can't take down safety control</li>
+              <li>Vision and GPS/IMU fusion, using haversine bearing to the next waypoint and hysteresis to keep steering from oscillating</li>
+              <li>Two layers of safety: route-level planning over GIS data, plus reactive reroutes when close-range sensors detect an obstacle</li>
             </ul>
+            <div class="project-dropdowns">
+              <details class="project-dropdown" open>
+                <summary><span class="dropdown-title">Current <span class="dropdown-badge">In progress</span></span><span class="dropdown-date">Nov 2026 – Present</span></summary>
+                <ul class="project-details">
+                  <li>Replacing the ultrasonic array with LiDAR for denser, longer-range obstacle sensing</li>
+                  <li>Training a reinforcement learning policy in simulation for obstacle avoidance and path following, to deploy on the rover</li>
+                </ul>
+              </details>
+              <details class="project-dropdown">
+                <summary><span class="dropdown-title">Version 2 · Senior Design</span><span class="dropdown-date">Jan – Mar 2026</span></summary>
+                <ul class="project-details">
+                  <li>Built an ESP32 sensor hub that streams ultrasonic, IR, GPS and IMU data to the NavQPlus over CAN bus</li>
+                  <li>Replaced bounding-box detection with Fast-SCNN semantic segmentation, optimized for the NPU, to find the safe walking path</li>
+                  <li>Added Dijkstra's shortest-path routing over campus GIS sidewalk data</li>
+                  <li>Replaced the K64F with an Arduino Nano running bare-metal C motor firmware, commanded over UART, and swapped the L298N for a TB6612FNG driver</li>
+                </ul>
+              </details>
+              <details class="project-dropdown">
+                <summary><span class="dropdown-title">Version 1 · Prototype</span><span class="dropdown-date">Nov – Dec 2025</span></summary>
+                <ul class="project-details">
+                  <li>NXP NavQPlus ran the vision pipeline, with OpenCV bounding-box obstacle detection for basic avoidance</li>
+                  <li>NXP K64F microcontroller handled low-level control with fully interrupt-driven firmware</li>
+                  <li>Drove the motors through an L298N H-bridge</li>
+                </ul>
+              </details>
+            </div>
             <div class="project-tags">
-              <span class="project-tag">ROS2</span>
-              <span class="project-tag">OpenCV</span>
-              <span class="project-tag">C/C++</span>
-              <span class="project-tag">GPS/IMU</span>
+              <span class="project-tag">ROS 2</span>
               <span class="project-tag">Python</span>
-              <span class="project-tag">Ultrasonic Sensors</span>
+              <span class="project-tag">C/C++</span>
+              <span class="project-tag">Computer Vision</span>
+              <span class="project-tag">Fast-SCNN</span>
+              <span class="project-tag">CAN Bus</span>
               <span class="project-tag">ESP32</span>
               <span class="project-tag">NavQPlus</span>
-              <span class="project-tag">Motor Control</span>
-              <span class="project-tag">UART</span>
+              <span class="project-tag">GPS/IMU</span>
+              <span class="project-tag">LiDAR</span>
             </div>
             <div class="project-actions">
               <a class="project-link" href="https://github.com/audy910/Seeing-Eye-Robot">View on GitHub</a>
@@ -1129,7 +1228,6 @@ body.egg-party footer { animation: egg-hue 3s linear infinite; }
           </div>
         </div>
       </div>
-
       
       <!-- PROJECT 2 - Embedded Systems - Oura Ring Tamagotchi-->
       <div class="project-card fade-up d1">
